@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Vídeos curtos profissionais para lojas e comércios de todo o Brasil. Você manda as fotos pelo WhatsApp e recebe o vídeo pronto para postar.">
+<meta name="description" content="Vídeos curtos profissionais para lojas e comércios de todo o Brasil, a partir de R$ 89. Você manda as fotos pelo WhatsApp e recebe o vídeo pronto para postar.">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#121a0e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vídeos para Lojas — Jr Moraes">
-<meta property="og:description" content="Vídeos curtos profissionais para lojas e comércios de todo o Brasil. Você manda as fotos pelo WhatsApp e recebe o vídeo pronto para postar. Chama direto: (81) 99746-4343">
+<meta property="og:description" content="Vídeo único R$ 89 · Pacote com 4 vídeos R$ 297 · Mensal completo R$ 697. Você manda as fotos pelo WhatsApp e recebe pronto para postar. Chama direto: (81) 99746-4343">
 <meta property="og:locale" content="pt_BR">
 <title>Vídeos para Lojas — Jr Moraes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
 section{padding:72px 0}
+section[id]{scroll-margin-top:78px}
 .sec-head{max-width:720px;margin-bottom:36px}
 .sec-head h2{font-size:clamp(30px,4.6vw,44px);font-weight:800;letter-spacing:-.01em}
 .sec-head p{color:var(--muted);margin-top:12px;font-size:18px}
@@ -200,6 +201,21 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .format.featured .ico{background:rgba(163,230,53,.16);color:var(--lime-bright)}
 .format .badge{align-self:flex-start;background:var(--lime-bright);color:#16200f;font-weight:800;
   font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:8px;padding:5px 11px;margin-bottom:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.plan{display:flex;flex-direction:column}
+.plan .plan-name{font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--lime)}
+.plan.featured .plan-name{color:var(--lime-bright)}
+.plan .price{font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:46px;font-weight:800;
+  line-height:1;margin:14px 0 4px;letter-spacing:-.02em}
+.plan .price small{font-size:17px;font-weight:700;color:var(--muted)}
+.plan.featured .price small{color:var(--hero-muted)}
+.plan .per{font-weight:700;font-size:15px;color:var(--lime);margin-bottom:14px}
+.plan.featured .per{color:var(--lime-bright)}
+.plan ul{margin-top:4px}
+.plan .btn{width:100%;margin-top:auto}
+.plan .plan-cta{margin-top:auto;padding-top:22px}
+.pricing-note{margin-top:24px;text-align:center;color:var(--muted);font-size:16px}
+.pricing-note strong{color:var(--ink)}
 
 /* preparador */
 .prep{background:var(--hero-bg);color:var(--hero-ink)}
@@ -284,14 +300,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
 
 @media (max-width:920px){
   .hero-grid,.about-grid,.prep-grid{grid-template-columns:1fr}
-  .grid3,.niches{grid-template-columns:1fr 1fr}
+  .grid3,.niches,.grid4{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .nav-links{display:none}
   .phone-zone{order:2}
 }
 @media (max-width:600px){
   section{padding:54px 0}
-  .grid3,.niches,.steps,form{grid-template-columns:1fr}
+  .grid3,.niches,.steps,.grid4,form{grid-template-columns:1fr}
   .niche{aspect-ratio:4/3.4}
   .hero{padding:44px 0 58px}
   .hero-ctas .btn{flex:1 1 100%}
@@ -319,6 +335,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
       <a href="#quem-somos">Quem somos</a>
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
+      <a href="#precos">Preços</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-wa btn-nav" href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes!%20Vim%20pelo%20site%20e%20quero%20um%20v%C3%ADdeo%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener">
@@ -342,10 +359,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
             Pedir meu vídeo no WhatsApp
           </a>
-          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+          <a class="btn btn-ghost" href="#precos">Ver preços e pacotes</a>
         </div>
         <p class="hero-note"><span class="dot-live" aria-hidden="true"></span> Atendimento direto comigo: <a href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes!%20Vim%20pelo%20site%20e%20quero%20um%20v%C3%ADdeo%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener" style="color:var(--lime-bright);font-weight:800;text-decoration:none">(81) 99746-4343</a> · 100% online, para todo o Brasil</p>
         <div class="hero-points">
+          <span>Vídeo único por R$ 89</span>
           <span>Você não precisa aparecer</span>
           <span>Sem câmera profissional</span>
           <span>Pagamento via Pix</span>
@@ -399,7 +417,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
 
   <div class="strip" aria-hidden="true">
     <div class="wrap">
-      <span>Reels</span><span>TikTok</span><span>Shorts</span><span>Stories</span><span>Todo o Brasil, 100% online</span>
+      <span>Vídeo único R$ 89</span><span>4 vídeos R$ 297</span><span>Mensal completo R$ 697</span><span>Todo o Brasil, 100% online</span>
     </div>
   </div>
 
@@ -426,7 +444,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
           <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Legenda pronta para você só copiar e postar</li>
           <li><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Arquivo leve, fácil de baixar e postar pelo celular</li>
         </ul>
-        <p class="foot">Prazo e proposta são combinados com você antes de começar — sem surpresa depois.</p>
+        <p class="foot">Preço fechado, sem surpresa: <strong style="color:var(--ink)">vídeo único R$ 89</strong> e pacotes a partir de <strong style="color:var(--ink)">R$ 297</strong>. <a href="#precos" style="font-weight:800;color:var(--lime)">Ver todos os preços →</a></p>
       </div>
     </div>
   </section>
@@ -468,6 +486,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Capa bonita para cada vídeo</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Artes para Stories e feed</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Legenda pronta com hashtags</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pacote com 5 artes por R$ 149</li>
           </ul>
         </article>
       </div>
@@ -521,7 +540,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
         <article class="step">
           <div class="num">1</div>
           <h3>Você chama no WhatsApp</h3>
-          <p>Me conta o que sua loja vende e o que quer divulgar. Eu te explico as opções e monto uma proposta sem compromisso.</p>
+          <p>Me conta o que sua loja vende e escolha: vídeo único de R$ 89 ou um dos pacotes. Sem compromisso.</p>
         </article>
         <article class="step">
           <div class="num">2</div>
@@ -536,40 +555,77 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
         <article class="step">
           <div class="num">4</div>
           <h3>Você recebe e posta</h3>
-          <p>O vídeo chega pronto no seu WhatsApp. É só baixar, colar a legenda e postar. Pagamento simples via Pix.</p>
+          <p>O vídeo chega pronto no seu WhatsApp. É só baixar, colar a legenda e postar. Pagamento simples via Pix, pelo valor fechado do plano escolhido.</p>
         </article>
       </div>
 
-      <div style="height:64px"></div>
+    </div>
+  </section>
+
+  <!-- PREÇOS -->
+  <section id="precos" style="padding-top:8px">
+    <div class="wrap">
       <div class="sec-head">
-        <span class="tag">Formatos de trabalho</span>
-        <h2>Comece do tamanho que fizer sentido pra você</h2>
-        <p>Os valores são passados na conversa, de acordo com a quantidade de vídeos e o que sua loja precisa — sem pacote empurrado.</p>
+        <span class="tag">Preços e pacotes</span>
+        <h2>Valor fechado, sem surpresa: comece por R$ 89</h2>
+        <p>Você escolhe o tamanho que fizer sentido para a sua loja. Os planos de vídeo incluem vídeo pronto para postar, com texto, música, capa e legenda. Pagamento via Pix.</p>
       </div>
-      <div class="grid3">
-        <article class="card format">
-          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></div>
-          <h3>Vídeo avulso</h3>
+      <div class="grid4">
+        <article class="card format plan">
+          <p class="plan-name">Vídeo único</p>
+          <p class="price">R$ 89<small></small></p>
+          <p class="per">1 vídeo pronto para postar</p>
           <p>Para testar o serviço ou divulgar uma novidade pontual: uma coleção, um produto ou uma promoção específica.</p>
-          <p class="price-note">Ideal para conhecer meu trabalho sem compromisso mensal.</p>
-          <p class="format-cta"><a href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20v%C3%ADdeo%20avulso%20para%20minha%20loja." data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Chamar no WhatsApp →</a></p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1 vídeo curto (Reels, TikTok ou Shorts)</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Roteiro curto da divulgação</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Texto na tela + música</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Capa e legenda prontas</li>
+          </ul>
+          <p class="plan-cta"><a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20o%20v%C3%ADdeo%20%C3%BAnico%20de%20R%24%2089%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Quero o vídeo único</a></p>
         </article>
-        <article class="card format featured">
+        <article class="card format plan featured">
           <span class="badge">Mais procurado</span>
-          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-          <h3>Pacote mensal de vídeos</h3>
-          <p>Vídeos toda semana para sua loja nunca ficar parada nas redes — o cliente que vê sempre, lembra de você na hora de comprar.</p>
-          <p class="price-note">Quantidade e ritmo combinados conforme sua rotina.</p>
-          <p class="format-cta"><a href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20mensal%20de%20v%C3%ADdeos%20para%20minha%20loja." data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Chamar no WhatsApp →</a></p>
+          <p class="plan-name">Pacote 4 vídeos</p>
+          <p class="price">R$ 297<small>/mês</small></p>
+          <p class="per">Sai a R$ 74,25 por vídeo · economize R$ 59</p>
+          <p>Um vídeo por semana para sua loja nunca ficar parada nas redes — o cliente que vê sempre, lembra de você na hora de comprar.</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>4 vídeos curtos no mês</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1 vídeo novo toda semana</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Legendas e capas de todos</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ideias dos temas de cada vídeo</li>
+          </ul>
+          <p class="plan-cta"><a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20o%20pacote%20com%204%20v%C3%ADdeos%20por%20R%24%20297/m%C3%AAs%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Quero o pacote de 4</a></p>
         </article>
-        <article class="card format">
-          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-          <h3>Conteúdo completo</h3>
-          <p>Vídeos + artes para Stories e feed + legendas prontas. Sua presença nas redes resolvida de uma vez.</p>
-          <p class="price-note">Para quem quer postar com constância e cara profissional.</p>
-          <p class="format-cta"><a href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20conte%C3%BAdo%20completo%20%28v%C3%ADdeos%20%2B%20artes%29%20para%20minha%20loja." data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Chamar no WhatsApp →</a></p>
+        <article class="card format plan">
+          <p class="plan-name">Mensal completo</p>
+          <p class="price">R$ 697<small>/mês</small></p>
+          <p class="per">12 vídeos + artes · sai a cerca de R$ 58 por vídeo</p>
+          <p>Conteúdo o mês inteiro para quem quer postar com frequência e atrair cliente toda semana, sem pensar no que postar.</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>12 vídeos curtos no mês</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>4 artes para redes sociais</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Legendas prontas de tudo</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Calendário de postagem</li>
+          </ul>
+          <p class="plan-cta"><a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20o%20pacote%20mensal%20completo%20de%20R%24%20697/m%C3%AAs%20%2812%20v%C3%ADdeos%20%2B%204%20artes%29%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Quero o mensal completo</a></p>
+        </article>
+        <article class="card format plan">
+          <p class="plan-name">Artes para redes</p>
+          <p class="price">R$ 149<small></small></p>
+          <p class="per">5 artes prontas para postar</p>
+          <p>Artes de promoção, cardápio, preço e aviso para deixar seu Instagram e seu WhatsApp com cara profissional.</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5 artes prontas para postar</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Promoção, cardápio e preços</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Avisos e novidades da loja</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Formato para feed e Stories</li>
+          </ul>
+          <p class="plan-cta"><a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes%21%20Vim%20pelo%20site%20e%20quero%20o%20pacote%20com%205%20artes%20por%20R%24%20149%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg> Quero as 5 artes</a></p>
         </article>
       </div>
+      <p class="pricing-note">Precisa de outra quantidade de vídeos? <strong>Me chama no WhatsApp</strong> que monto uma proposta para o seu caso — sem taxa escondida e sem pacote empurrado.</p>
     </div>
   </section>
 
@@ -614,7 +670,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
               <option>Ainda não sei, quero uma ideia</option>
             </select>
           </div>
-          <div class="field full">
+          <div class="field">
+            <label for="fPlano">Qual opção você quer?</label>
+            <select id="fPlano">
+              <option>Vídeo único — R$ 89</option>
+              <option>Pacote 4 vídeos — R$ 297/mês</option>
+              <option>Mensal completo (12 vídeos + 4 artes) — R$ 697/mês</option>
+              <option>Artes para redes (5 artes) — R$ 149</option>
+              <option>Ainda não sei, quero uma sugestão</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="fMaterial">Você já tem fotos ou vídeos dos produtos?</label>
             <select id="fMaterial">
               <option>Sim, já tenho no celular</option>
@@ -650,6 +716,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
       </div>
       <div class="faq">
         <details>
+          <summary>Quanto custa?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="ans"><strong>Vídeo único: R$ 89.</strong> Pacote com <strong>4 vídeos no mês: R$ 297</strong> (um por semana). <strong>Mensal completo: R$ 697</strong>, com 12 vídeos + 4 artes + calendário de postagem. E o pacote com <strong>5 artes: R$ 149</strong>. Valor fechado, pago via Pix, sem taxa escondida.</p>
+        </details>
+        <details>
           <summary>Preciso aparecer ou gravar vídeo falando?<span class="plus" aria-hidden="true">+</span></summary>
           <p class="ans"><strong>Não.</strong> A maioria dos vídeos é feita só com fotos e vídeos dos seus produtos, com texto na tela e música. Se um dia quiser aparecer, a gente monta esse formato também — mas não é obrigatório.</p>
         </details>
@@ -663,7 +733,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
         </details>
         <details>
           <summary>Como é o pagamento?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="ans">Via <strong>Pix</strong>, de forma simples. Antes de começar, combinamos o que será feito, o prazo e o valor — tudo claro na conversa, sem taxa escondida.</p>
+          <p class="ans">Via <strong>Pix</strong>, de forma simples, pelo valor fechado do plano que você escolher aqui no site. Antes de começar, combinamos o que será feito e o prazo — tudo claro na conversa, sem taxa escondida.</p>
         </details>
         <details>
           <summary>Em quanto tempo recebo meu vídeo?<span class="plus" aria-hidden="true">+</span></summary>
@@ -681,7 +751,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
   <section class="final" style="padding-top:20px">
     <div class="wrap">
       <h2>Sua próxima postagem pode ser <em>um vídeo profissional.</em></h2>
-      <p>Me chama no WhatsApp, me conta o que sua loja vende e eu te mostro como o vídeo ficaria. Sem compromisso.</p>
+      <p>Comece com um vídeo único por <strong>R$ 89</strong> ou escolha um pacote a partir de <strong>R$ 297/mês</strong>. Me chama no WhatsApp e me conta o que sua loja vende — sem compromisso.</p>
       <div class="contact-row">
         <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes!%20Vim%20pelo%20site%20e%20quero%20um%20v%C3%ADdeo%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
@@ -699,7 +769,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
 
 <footer>
   <div class="wrap foot">
-    <span><strong style="color:var(--ink)">JR MORAES</strong> · Vídeos curtos para lojas e comércios · Atendimento online para todo o Brasil</span>
+    <span><strong style="color:var(--ink)">JR MORAES</strong> · Vídeos curtos para lojas e comércios · Vídeo único R$ 89 · Pacotes a partir de R$ 297 · Atendimento online para todo o Brasil</span>
     <span>
       <a href="https://api.whatsapp.com/send?phone=5581997464343&text=Ol%C3%A1%2C%20Jr%20Moraes!%20Vim%20pelo%20site%20e%20quero%20um%20v%C3%ADdeo%20para%20minha%20loja.%20Pode%20me%20passar%20como%20funciona%3F" data-wa target="_top" rel="noopener">WhatsApp (81) 99746-4343</a>
       &nbsp;·&nbsp;
@@ -805,6 +875,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
     cidade: document.getElementById("fCidade"),
     tipo: document.getElementById("fTipo"),
     objetivo: document.getElementById("fObjetivo"),
+    plano: document.getElementById("fPlano"),
     material: document.getElementById("fMaterial"),
     extra: document.getElementById("fExtra")
   };
@@ -817,9 +888,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(96px + max(env(safe-
     if(f.cidade.value.trim()) lines.push("Cidade: " + f.cidade.value.trim());
     lines.push("Tipo de comércio: " + f.tipo.value);
     lines.push("Quero divulgar: " + f.objetivo.value);
+    lines.push("Opção que quero: " + f.plano.value);
     lines.push("Fotos/vídeos dos produtos: " + f.material.value);
     if(f.extra.value.trim())  lines.push("Detalhe: " + f.extra.value.trim());
-    lines.push("Pode me passar como funciona e uma proposta?");
+    lines.push("Pode me passar como funciona para começar?");
     return lines.join("\n");
   }
   function refresh(){
